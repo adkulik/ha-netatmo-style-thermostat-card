@@ -9,7 +9,7 @@
  * MIT License
  */
 
-const CARD_VERSION = "0.1.0";
+const CARD_VERSION = "0.1.1";
 const CARD_TAG = "netatmo-style-thermostat-card";
 
 console.info(
@@ -303,6 +303,7 @@ class NetatmoStyleThermostatCard extends HTMLElement {
   _relevantChanged(oldHass, newHass) {
     const ids = [this._config.entity, this._config.outside_entity, this._config.end_time_entity].filter(Boolean);
     if (oldHass.themes?.darkMode !== newHass.themes?.darkMode) return true;
+    if ((oldHass.locale?.language || oldHass.language) !== (newHass.locale?.language || newHass.language)) return true;
     return ids.some((id) => oldHass.states[id] !== newHass.states[id]);
   }
 
