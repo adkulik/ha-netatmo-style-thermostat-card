@@ -1,0 +1,38 @@
+name: Release
+
+# Runs the HACS validation on every push to main. When it passes and the
+# CARD_VERSION in the card file has no release yet, it publishes one.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: plugin
+
+  release:
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish release if the version is new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -oP 'const CARD_VERSION = "\K[^"]+' dist/ha-netatmo-style-thermostat-card.js)
+          TAG="v${VERSION}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, nothing to do."
+            exit 0
+          fi
+          git log -1 --pretty=%B > notes.md
+          gh release create "$TAG" dist/ha-netatmo-style-thermostat-card.js \
+            --title "$TAG" --notes-file notes.md --target "$GITHUB_SHA"

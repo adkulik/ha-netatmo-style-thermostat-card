@@ -9,7 +9,7 @@
  * MIT License
  */
 
-const CARD_VERSION = "0.1.1";
+const CARD_VERSION = "0.1.2";
 const CARD_TAG = "netatmo-style-thermostat-card";
 
 console.info(
@@ -108,6 +108,11 @@ const STRINGS = {
     },
   },
 };
+
+// Every value that comes from Home Assistant state or card config goes through esc()
+// before it is written into HTML, so it is shown as text and never parsed as markup.
+const esc = (value) =>
+  String(value ?? "").replace(/[&<>"'`]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "`": "&#96;" })[c]);
 
 const lang = (hass) => {
   const l = (hass && (hass.locale?.language || hass.language)) || "en";
@@ -471,9 +476,9 @@ class NetatmoStyleThermostatCard extends HTMLElement {
     const dark = this._isDark();
 
     if (!st || st.state === "unavailable") {
-      this.shadowRoot.innerHTML = `${this._styles(dark, 1)}<ha-card><div class="unavail">${
+      this.shadowRoot.innerHTML = `${this._styles(dark, 1)}<ha-card><div class="unavail">${esc(
         this._config.name || this._config.entity
-      } · ${s.unavailable}</div></ha-card>`;
+      )} · ${esc(s.unavailable)}</div></ha-card>`;
       return;
     }
 
@@ -509,14 +514,14 @@ class NetatmoStyleThermostatCard extends HTMLElement {
 
     const header = this._config.show_header
       ? `<div class="header">
-          <div class="name">${name}${
+          <div class="name">${esc(name)}${
             heating
               ? '<ha-icon icon="mdi:fire" style="color:#e8833a"></ha-icon>'
               : cooling
               ? '<ha-icon icon="mdi:snowflake" style="color:#4a90d9"></ha-icon>'
               : ""
           }</div>
-          ${outside ? `<div class="outside">${outside}</div>` : ""}
+          ${outside ? `<div class="outside">${esc(outside)}</div>` : ""}
         </div>`
       : '<div class="spacer"></div>';
 
@@ -536,18 +541,18 @@ class NetatmoStyleThermostatCard extends HTMLElement {
         </div>
         <div class="bar">
           <div class="mode" role="button" tabindex="0">
-            <ha-icon icon="${mode.icon}" style="color:${mode.color}"></ha-icon>
+            <ha-icon icon="${esc(mode.icon)}" style="color:${esc(mode.color)}"></ha-icon>
             <div class="mode-text">
-              <div class="mode-label">${mode.label}</div>
-              ${mode.sub ? `<div class="mode-sub">${mode.sub}</div>` : ""}
+              <div class="mode-label">${esc(mode.label)}</div>
+              ${mode.sub ? `<div class="mode-sub">${esc(mode.sub)}</div>` : ""}
             </div>
           </div>
           ${buttons
             .map(
               (b) =>
-                `<button class="preset ${a.preset_mode === b.preset ? "active" : ""}" data-preset="${b.preset}" aria-label="${
+                `<button class="preset ${a.preset_mode === b.preset ? "active" : ""}" data-preset="${esc(b.preset)}" aria-label="${esc(
                   s.presets[b.preset] || b.preset
-                }"><ha-icon icon="${b.icon}"></ha-icon></button>`
+                )}"><ha-icon icon="${esc(b.icon)}"></ha-icon></button>`
             )
             .join("")}
         </div>
