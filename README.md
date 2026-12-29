@@ -1,10 +1,10 @@
-<p align="center"><img src="images/logo.svg" alt="Netatmo-style Thermostat Card logo" width="128"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/adkulik/ha-netatmo-style-thermostat-card/main/images/logo.png" alt="Netatmo-style Thermostat Card logo" width="128"></p>
 
 # Netatmo-style Thermostat Card
 
 A Home Assistant dashboard card for `climate` entities with a blocky segment display, a "+ / −" panel and a mode bar — inspired by the look of the Netatmo Energy app.
 
-![Preview](images/preview.png)
+![Preview](https://raw.githubusercontent.com/adkulik/ha-netatmo-style-thermostat-card/main/images/preview.png)
 
 > **Unofficial.** This is a community project. It is not affiliated with, endorsed by or sponsored by Netatmo or Legrand. "Netatmo" is a trademark of its owner and is used only to describe the visual style.
 
