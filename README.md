@@ -25,7 +25,7 @@ A Home Assistant dashboard card for `climate` entities with a blocky segment dis
 
 ### Marketplace / HACS (recommended)
 
-[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=adkulik&repository=ha-netatmo-style-thermostat-card&category=plugin)
+[![Open your Home Assistant instance and open this repository in the Marketplace.](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=adkulik&repository=ha-netatmo-style-thermostat-card&category=plugin)
 
 1. Open **Settings → Marketplace** (HACS on Home Assistant 2026.10 and older).
 2. Search for **Netatmo-style Thermostat Card** and install it.
