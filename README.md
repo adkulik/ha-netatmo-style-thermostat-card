@@ -2,14 +2,17 @@
 
 # Netatmo-style Thermostat Card
 
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=adkulik&repository=ha-netatmo-style-thermostat-card&category=plugin)
+[![GitHub release](https://img.shields.io/github/v/release/adkulik/ha-netatmo-style-thermostat-card)](https://github.com/adkulik/ha-netatmo-style-thermostat-card/releases)
+[![License](https://img.shields.io/github/license/adkulik/ha-netatmo-style-thermostat-card)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-adkulik-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/adkulik)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-adkulik-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/adkulik)
+
 A Home Assistant dashboard card for `climate` entities with a blocky segment display, a "+ / −" panel and a mode bar — inspired by the look of the Netatmo Energy app.
 
 ![Preview](https://raw.githubusercontent.com/adkulik/ha-netatmo-style-thermostat-card/main/images/preview.png)
 
 > **Unofficial.** This is a community project. It is not affiliated with, endorsed by or sponsored by Netatmo or Legrand. "Netatmo" is a trademark of its owner and is used only to describe the visual style.
-
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/adkulik)
-[![GitHub Sponsors](https://img.shields.io/badge/Sponsor%20on%20GitHub-30363d?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sponsors/adkulik)
 
 ## Features
 
@@ -71,6 +74,13 @@ end_time_entity: sensor.living_room_setpoint_end  # optional (Netatmo: "Setpoint
 
 - Dual setpoint (`heat_cool` with low/high targets) is not supported yet.
 - The send delay only affects the dashboard. Home Assistant shows the new value once the integration reports it.
+
+## Support
+
+This card is free and will stay free. If you find it useful, you can support further development:
+
+<a href="https://buymeacoffee.com/adkulik"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
+<a href="https://github.com/sponsors/adkulik"><img src="https://raw.githubusercontent.com/adkulik/ha-netatmo-style-thermostat-card/main/images/github-sponsors-button.png" alt="Sponsor on GitHub" height="50"></a>
 
 ## License
 
