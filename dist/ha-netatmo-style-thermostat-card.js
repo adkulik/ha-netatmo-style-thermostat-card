@@ -9,7 +9,7 @@
  * MIT License
  */
 
-const CARD_VERSION = "0.1.5";
+const CARD_VERSION = "0.1.6";
 const CARD_TAG = "netatmo-style-thermostat-card";
 
 console.info(
