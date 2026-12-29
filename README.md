@@ -1,3 +1,5 @@
+<p align="center"><img src="images/logo.svg" alt="Netatmo-style Thermostat Card logo" width="128"></p>
+
 # Netatmo-style Thermostat Card
 
 A Home Assistant dashboard card for `climate` entities with a blocky segment display, a "+ / −" panel and a mode bar — inspired by the look of the Netatmo Energy app.

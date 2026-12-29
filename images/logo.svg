@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="512" height="512">
+  <title>Netatmo-style Thermostat Card</title>
+  <rect width="160" height="160" rx="34" fill="#3a3a3a"/>
+  <g fill="#ffffff">
+    <path fill-rule="evenodd" d="M48 34h46v92h-46z M61 47h20v27h-20z M61 87h20v26h-20z"/>
+    <path fill-rule="evenodd" d="M102 34h15v34h-15z M108 40h3v22h-3z"/>
+  </g>
+  <circle cx="128" cy="126" r="9" fill="#f5b400"/>
+</svg>
